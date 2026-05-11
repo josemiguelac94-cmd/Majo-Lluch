@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Majo · Clínica Majo Lluch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-1: #faf6ef;
+    --bg-2: #f5f0e8;
+    --bg-3: #ede4d3;
+    --accent: #6b6258;
+    --accent-soft: #8b8278;
+    --accent-dark: #3d362e;
+    --line: #e0d4be;
+    --line-soft: #ebe2d2;
+    --text-strong: #2c2620;
+    --text: #4a4239;
+    --text-soft: #6b6258;
+    --text-muted: #8b8278;
+    --card-bg: #fbf7f1;
+    --shadow-sm: 0 2px 10px rgba(75, 65, 50, 0.05);
+    --shadow-md: 0 8px 24px rgba(75, 65, 50, 0.08);
+    --shadow-lg: 0 16px 48px rgba(75, 65, 50, 0.12);
+  }
+  html, body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg-2);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.55;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(189, 168, 134, 0.15), transparent 45%),
+      radial-gradient(circle at 88% 82%, rgba(180, 160, 130, 0.1), transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: relative; z-index: 2;
+    padding: 30px 40px 12px;
+    text-align: center;
+  }
+  .topbar-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .topbar-sub {
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .topbar-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--accent-soft);
+    margin: 14px auto 0;
+    opacity: 0.4;
+  }
+
+  /* LAYOUT */
+  .layout {
+    position: relative; z-index: 1;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    display: grid;
+    grid-template-columns: 1fr 600px 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  /* COLUMNA IZQUIERDA */
+  .col-left { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
+  .eyebrow {
+    font-size: 10.5px; letter-spacing: 3px;
+    color: var(--text-muted); font-weight: 500;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 58px; line-height: 1.02;
+    font-weight: 400;
+    color: var(--text-strong);
+    letter-spacing: -0.5px;
+    margin: -2px 0 8px;
+  }
+  .hero-divider {
+    width: 50px;
+    height: 1px;
+    background: var(--accent);
+    margin: 6px 0 14px;
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px; line-height: 1.35;
+    color: var(--text);
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    font-style: italic;
+  }
+  .hero-subtitle .accent { color: var(--accent); font-style: normal; font-weight: 500; }
+  .hero-text {
+    font-size: 14px; color: var(--text-soft);
+    line-height: 1.65; margin-top: 4px;
+    max-width: 380px;
+    font-weight: 400;
+  }
+
+  .feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex; gap: 16px; align-items: flex-start;
+    max-width: 400px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line);
+  }
+  .feature-icon {
+    width: 42px; height: 42px;
+    background: var(--bg-3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 18px;
+    color: var(--accent);
+  }
+  .feature-text h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px; color: var(--accent-dark);
+    font-weight: 500; margin-bottom: 4px;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+  }
+  .feature-text p {
+    font-size: 12.5px; color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  .badges {
+    display: flex; gap: 10px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--card-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    padding: 12px 16px;
+    display: flex; flex-direction: column; gap: 1px;
+    min-width: 78px;
+  }
+  .badge-icon { font-size: 13px; color: var(--accent); margin-bottom: 2px; }
+  .badge-label {
+    font-size: 9px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .badge-value {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 14px; color: var(--accent-dark);
+    font-weight: 500; line-height: 1.2;
+  }
+
+  /* COLUMNA DERECHA */
+  .col-right { display: flex; flex-direction: column; gap: 16px; padding-top: 30px; }
+  .feature-card.right { max-width: 280px; margin-left: auto; }
+
+  /* CHAT CENTER */
+  .chat-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    height: 76vh;
+    min-height: 580px;
+    max-height: 760px;
+  }
+  .chat-header {
+    background: linear-gradient(135deg, #5a5249 0%, #3d362e 100%);
+    padding: 22px 26px;
+    color: #f5f0e8;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; flex: 1; }
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(245,240,232,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px;
+    border: 1px solid rgba(245,240,232,0.35);
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    color: #f5f0e8;
+  }
+  .header-info h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px; font-weight: 500;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+  }
+  .header-info p {
+    font-size: 11px; opacity: 0.85;
+    display: flex; align-items: center; gap: 6px;
+    letter-spacing: 0.5px;
+  }
+  .status-dot {
+    width: 7px; height: 7px;
+    background: #98c97f;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 6px rgba(152, 201, 127, 0.6);
+  }
+  .reset-btn {
+    background: rgba(245,240,232,0.12);
+    border: 1px solid rgba(245,240,232,0.25);
+    color: #f5f0e8;
+    padding: 7px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 10.5px; font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .reset-btn:hover { background: rgba(245,240,232,0.22); }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 26px 14px;
+    background: var(--card-bg);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .chat-messages::-webkit-scrollbar { width: 5px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--line); border-radius: 5px; }
+  .message {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .message.bot {
+    align-self: flex-start;
+    background: var(--bg-2);
+    color: var(--text-strong);
+    border-bottom-left-radius: 2px;
+    border-left: 2px solid var(--accent-soft);
+  }
+  .message.user {
+    align-self: flex-end;
+    background: var(--accent-dark);
+    color: #f5f0e8;
+    border-bottom-right-radius: 2px;
+  }
+  .message.confirmation {
+    background: #e8f0e0;
+    color: #4a5d3a;
+    border-left: 2px solid #98c97f;
+    border-bottom-left-radius: 2px;
+    align-self: flex-start;
+    font-size: 13.5px;
+  }
+  .typing {
+    align-self: flex-start;
+    background: var(--bg-2);
+    border-left: 2px solid var(--accent-soft);
+    padding: 13px 16px;
+    border-radius: 6px;
+    border-bottom-left-radius: 2px;
+    display: flex; gap: 4px;
+  }
+  .typing span {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out;
+    opacity: 0.6;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+
+  /* QUICK ACTIONS */
+  .quick-actions {
+    padding: 12px 22px 8px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    border-top: 1px solid var(--line-soft);
+    background: #fdfaf4;
+  }
+  .quick-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--accent-dark);
+    padding: 8px 16px;
+    border-radius: 2px;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .quick-btn:hover {
+    background: var(--accent-dark);
+    color: #f5f0e8;
+    border-color: var(--accent-dark);
+  }
+  .quick-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* INPUT */
+  .chat-input {
+    padding: 14px 18px 18px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--line-soft);
+    display: flex; gap: 10px; align-items: center;
+  }
+  .chat-input input {
+    flex: 1;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px 18px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: 'Inter', sans-serif;
+    background: #fdfaf4;
+    color: var(--text-strong);
+  }
+  .chat-input input:focus {
+    border-color: var(--accent);
+    background: white;
+  }
+  .chat-input input::placeholder { color: var(--text-muted); font-style: italic; }
+  .btn {
+    border: none;
+    background: var(--accent-dark);
+    color: #f5f0e8;
+    width: 42px; height: 42px;
+    border-radius: 2px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: background 0.2s, transform 0.1s;
+    flex-shrink: 0;
+  }
+  .btn:hover { background: var(--accent); }
+  .btn:active { transform: scale(0.95); }
+  .btn:disabled { background: var(--text-muted); cursor: not-allowed; opacity: 0.6; }
+  .btn.recording {
+    background: #c4675c;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  /* FOOTER */
+  .footer {
+    position: relative; z-index: 1;
+    margin: 20px auto 30px;
+    max-width: 1320px;
+    padding: 22px 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .footer-tagline {
+    color: var(--text-soft);
+    font-size: 13px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    letter-spacing: 0.3px;
+  }
+  .footer-clinic {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: var(--accent);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .footer-clinic .sub {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    margin-top: 4px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .footer-phone {
+    text-align: right;
+    color: var(--accent-dark);
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .footer-phone .small { display: block; font-size: 10px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1180px) {
+    .layout {
+      grid-template-columns: 1fr;
+      max-width: 600px;
+    }
+    .col-left, .col-right { padding-top: 0; }
+    .feature-card.right { margin-left: 0; }
+    .col-right { flex-direction: row; flex-wrap: wrap; }
+    .col-right .feature-card { max-width: calc(50% - 8px); }
+    .hero-title { font-size: 46px; }
+    .hero-subtitle { font-size: 22px; }
+  }
+  @media (max-width: 720px) {
+    .topbar { padding: 22px 20px 8px; }
+    .topbar-logo { font-size: 36px; }
+    .layout { padding: 16px 16px 20px; gap: 22px; }
+    .hero-title { font-size: 36px; }
+    .hero-subtitle { font-size: 19px; }
+    .col-right .feature-card { max-width: 100%; }
+    .chat-wrap { height: 78vh; }
+    .footer {
+      margin: 14px 16px 18px;
+      padding: 18px 20px;
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .footer-tagline, .footer-phone { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-logo">Majo Lluch</div>
+  <div class="topbar-sub">Medicina Estética</div>
+  <div class="topbar-divider"></div>
+</header>
+
+<main class="layout">
+
+  <aside class="col-left">
+    <div class="eyebrow">Demostración personalizada para</div>
+    <h1 class="hero-title">Clínica<br>Majo Lluch</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">
+      Medicina estética con trato <span class="accent">cercano</span>, <span class="accent">seguro</span> y <span class="accent">personalizado</span>
+    </p>
+    <p class="hero-text">
+      Le presentamos cómo nuestra asistente virtual atiende a sus pacientes 24/7 con la información real de su clínica.
+    </p>
+
+    <div class="feature-card">
+      <div class="feature-icon">✦</div>
+      <div class="feature-text">
+        <h3>Asistente preparada con los detalles reales de la clínica</h3>
+        <p>Respuestas personalizadas y precisas sobre tratamientos, citas y servicios.</p>
+      </div>
+    </div>
+
+    <div class="badges">
+      <div class="badge">
+        <span class="badge-icon">◇</span>
+        <span class="badge-label">Ubicación</span>
+        <span class="badge-value">Puçol</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">♡</span>
+        <span class="badge-label">Trato</span>
+        <span class="badge-value">Cercano</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">✦</span>
+        <span class="badge-label">Atención</span>
+        <span class="badge-value">Médica</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">◈</span>
+        <span class="badge-label">Belleza</span>
+        <span class="badge-value">Natural</span>
+      </div>
+    </div>
+  </aside>
+
+  <section class="chat-wrap">
+    <div class="chat-header">
+      <div class="header-left">
+        <div class="avatar">M</div>
+        <div class="header-info">
+          <h1>Majo</h1>
+          <p><span class="status-dot"></span>Clínica Majo Lluch · Online</p>
+        </div>
+      </div>
+      <button class="reset-btn" id="resetBtn" title="Reiniciar conversación">↻ Reiniciar</button>
+    </div>
+
+    <div class="chat-messages" id="messages"></div>
+
+    <div class="quick-actions" id="quickActions">
+      <button class="quick-btn" data-msg="Quiero pedir cita para una valoración">◇ Pedir cita</button>
+      <button class="quick-btn" data-msg="Me interesa el tratamiento de relleno de labios, ¿qué me podéis contar?">♡ Labios</button>
+      <button class="quick-btn" data-msg="Me interesa información sobre tratamientos faciales como ácido hialurónico">✦ Facial</button>
+      <button class="quick-btn" data-msg="¿Cómo funciona la primera valoración con la doctora?">◈ Primera valoración</button>
+    </div>
+
+    <div class="chat-input">
+      <button class="btn" id="micBtn" title="Grabar audio">🎤</button>
+      <input type="text" id="userInput" placeholder="Escriba su mensaje..." autocomplete="off">
+      <button class="btn" id="sendBtn" title="Enviar">➤</button>
+    </div>
+  </section>
+
+  <aside class="col-right">
+    <div class="feature-card right">
+      <div class="feature-icon">♡</div>
+      <div class="feature-text">
+        <h3>Trato cercano y personal</h3>
+        <p>Atención humana desde el primer contacto.</p>
+      </div>
+    </div>
+    <div class="feature-card right">
+      <div class="feature-icon">✦</div>
+      <div class="feature-text">
+        <h3>Medicina estética facial</h3>
+        <p>Tratamientos médicos para realzar la belleza natural.</p>
+      </div>
+    </div>
+    <div class="feature-card right">
+      <div class="feature-icon">◈</div>
+      <div class="feature-text">
+        <h3>Tratamientos corporales</h3>
+        <p>Carboxiterapia, mesoterapia y cuidado integral.</p>
+      </div>
+    </div>
+    <div class="feature-card right">
+      <div class="feature-icon">◇</div>
+      <div class="feature-text">
+        <h3>Valoración con la Dra. Lluch</h3>
+        <p>Cada caso se valora de forma personalizada.</p>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-tagline">
+    Belleza natural, tratamientos médicos
+  </div>
+  <div class="footer-clinic">
+    Majo Lluch
+    <span class="sub">C/ Miguel Hernández 27 · Puçol</span>
+  </div>
+  <div class="footer-phone">
+    <span class="small">Contacto</span>
+    663 30 88 30
+  </div>
+</footer>
+
+<script>
+const WEBHOOK_URL = 'https://ddd-ddd-n8n.lvfzoz.easypanel.host/webhook/majo-lluch-chat';
+
+const messagesEl = document.getElementById('messages');
+const inputEl = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+const micBtn = document.getElementById('micBtn');
+const quickActionsEl = document.getElementById('quickActions');
+
+const STORAGE_HISTORY_KEY = 'majo_history';
+const STORAGE_CONV_ID_KEY = 'majo_conv_id';
+const MAX_HISTORY = 30;
+
+function generateConversationId() {
+  return 'conv_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+}
+
+let conversationId = localStorage.getItem(STORAGE_CONV_ID_KEY);
+if (!conversationId) {
+  conversationId = generateConversationId();
+  localStorage.setItem(STORAGE_CONV_ID_KEY, conversationId);
+}
+let history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
+
+function setUIDisabled(disabled) {
+  sendBtn.disabled = disabled;
+  inputEl.disabled = disabled;
+  micBtn.disabled = disabled;
+  quickActionsEl.querySelectorAll('.quick-btn').forEach(b => b.disabled = disabled);
+  if (!disabled) inputEl.focus();
+}
+
+function addMessage(text, sender, save = true) {
+  const div = document.createElement('div');
+  div.className = 'message ' + sender;
+  if (sender === 'bot' && text.includes('reservada')) {
+    div.className = 'message confirmation';
+  }
+  div.textContent = text;
+  messagesEl.appendChild(div);
+  setTimeout(() => messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: 'smooth' }), 50);
+  if (save) {
+    history.push({ role: sender === 'user' ? 'user' : 'assistant', content: text });
+    if (history.length > MAX_HISTORY) history = history.slice(-MAX_HISTORY);
+    localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
+  }
+}
+
+function showTyping() {
+  const div = document.createElement('div');
+  div.className = 'typing';
+  div.id = 'typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  messagesEl.appendChild(div);
+  messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: 'smooth' });
+}
+function hideTyping() {
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+const SALUDO_INICIAL = 'Hola, soy Majo, la asistente de Clínica Majo Lluch.\nPuedo ayudarle a pedir cita, modificarla o resolver dudas sobre tratamientos. ¿En qué puedo ayudarle?';
+
+if (history.length === 0) {
+  addMessage(SALUDO_INICIAL, 'bot');
+} else {
+  history.forEach(m => addMessage(m.content, m.role === 'user' ? 'user' : 'bot', false));
+}
+
+async function sendMessage(text, audioBase64 = null, audioMime = null) {
+  if (!text && !audioBase64) return;
+  if (text) addMessage(text, 'user');
+  inputEl.value = '';
+  setUIDisabled(true);
+  showTyping();
+
+  const payload = {
+    message: text || '',
+    history: history.slice(-20),
+    conversation_id: conversationId
+  };
+  if (audioBase64) payload.audio = { dataBase64: audioBase64, mimeType: audioMime };
+
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    hideTyping();
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const reply = data.response || 'Disculpe, no he podido responder. ¿Lo intentamos de nuevo?';
+    addMessage(reply, 'bot');
+  } catch (err) {
+    hideTyping();
+    addMessage('⚠ Error de conexión. Revise la URL del webhook o su conexión.', 'bot');
+    console.error(err);
+  }
+  setUIDisabled(false);
+}
+
+sendBtn.addEventListener('click', () => sendMessage(inputEl.value.trim()));
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendMessage(inputEl.value.trim());
+});
+
+quickActionsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.quick-btn');
+  if (!btn || btn.disabled) return;
+  sendMessage(btn.dataset.msg);
+});
+
+let mediaRecorder = null;
+let audioChunks = [];
+let isRecording = false;
+
+micBtn.addEventListener('click', async () => {
+  if (!isRecording) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+      mediaRecorder.addEventListener('dataavailable', e => audioChunks.push(e.data));
+      mediaRecorder.addEventListener('stop', async () => {
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64 = reader.result.split(',')[1];
+          sendMessage('🎤 [audio]', base64, 'audio/webm');
+        };
+        reader.readAsDataURL(blob);
+        stream.getTracks().forEach(t => t.stop());
+      });
+      mediaRecorder.start();
+      isRecording = true;
+      micBtn.classList.add('recording');
+      micBtn.textContent = '⏹';
+    } catch (err) {
+      alert('No he podido acceder al micrófono.');
+      console.error(err);
+    }
+  } else {
+    mediaRecorder.stop();
+    isRecording = false;
+    micBtn.classList.remove('recording');
+    micBtn.textContent = '🎤';
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('¿Reiniciar conversación?')) return;
+  history = [];
+  localStorage.removeItem(STORAGE_HISTORY_KEY);
+  conversationId = generateConversationId();
+  localStorage.setItem(STORAGE_CONV_ID_KEY, conversationId);
+  messagesEl.innerHTML = '';
+  addMessage(SALUDO_INICIAL, 'bot');
+  inputEl.focus();
+});
+</script>
+
+</body>
+</html>
